@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Monte e teste um piloto de leitura automonitorada no navegador.">
+<link rel="stylesheet" href="./style.css">
+<title>Bancada de Leitura</title>
+</head>
+<body>
+<header><div class="shell header"><strong>Bancada de Leitura</strong><span class="badge">Piloto local</span></div></header>
+<main class="shell">
+  <h1>Monte seu experimento.</h1>
+  <p class="lede">Leitura automonitorada, da planilha ao primeiro piloto.</p>
+  <nav class="steps" aria-label="Etapas do experimento">
+    <button id="tab-editor" aria-current="step"><span>01</span> Estímulos</button>
+    <button id="tab-run"><span>02</span> Prévia</button>
+    <button id="tab-data"><span>03</span> Dados</button>
+  </nav>
+  <div id="editor" class="grid">
+    <section class="panel" aria-labelledby="edit-title">
+      <h2 id="edit-title">Estímulos</h2>
+      <p>Edite os itens abaixo ou importe um CSV.</p>
+      <label class="sr" for="csv">Planilha de estímulos</label>
+      <textarea id="csv" spellcheck="false" autocapitalize="none" wrap="off" aria-describedby="csv-tip"></textarea>
+      <div class="actions">
+        <button id="example">Carregar exemplo</button>
+        <button id="import">Importar CSV</button>
+        <input id="file" type="file" accept=".csv,.tsv,text/csv,text/tab-separated-values" hidden>
+        <button class="primary" id="validate">Validar estímulos</button>
+      </div>
+      <p id="csv-tip" class="small">Separe os trechos com <code>|</code>. Use <code>*</code> para treinos ou distratores que devem aparecer em todas as listas.</p>
+      <p id="report" role="status"></p>
+      <ul id="issues" class="small" hidden></ul>
+    </section>
+    <section class="panel config" aria-labelledby="config-title">
+      <h2 id="config-title">Configuração do piloto</h2>
+      <label for="session">Código da sessão</label>
+      <input id="session" value="S001" maxlength="32" autocomplete="off" spellcheck="false" aria-describedby="session-tip">
+      <p id="session-tip" class="small">Código fictício. Não use nome ou e-mail.</p>
+      <label for="list">Lista</label>
+      <select id="list"></select>
+      <label class="check"><input id="shuffle" type="checkbox" checked> Embaralhar itens</label>
+      <button class="primary" id="start">Iniciar prévia</button>
+    </section>
+    <section class="panel wide" aria-labelledby="matrix-title">
+      <h2 id="matrix-title">Condições por lista</h2>
+      <p class="small">Contagem dos alvos. Listas são escolhidas manualmente neste piloto.</p>
+      <div id="matrix" class="table-wrap"></div>
+      <details id="visual-editor">
+        <summary>Adicionar ou editar um estímulo sem mexer no CSV</summary>
+        <form id="item-form" class="item-form">
+          <label>Estímulo existente<select id="item-existing"></select></label>
+          <label>Lista <input id="item-list" name="lista" required maxlength="32" placeholder="A ou *"></label>
+          <label>ID do item <input name="item" required maxlength="32" placeholder="r3"></label>
+          <label>Tipo <select name="tipo"><option>alvo</option><option>treino</option><option>distrator</option></select></label>
+          <label>Condição <input name="condicao" required maxlength="32" placeholder="rel_objeto"></label>
+          <label class="wide-field">Trechos <input name="segmentos" required placeholder="A estudante|que leu|chegou cedo."></label>
+          <label>Pergunta (opcional) <input name="pergunta" maxlength="240"></label>
+          <label>Resposta esperada <select name="correta"><option value="">Sem pergunta</option><option value="sim">Sim</option><option value="nao">Não</option></select></label>
+          <button type="submit" id="save-item" class="primary">Salvar estímulo</button>
+        </form>
+        <p id="item-status" class="small" role="status"></p>
+      </details>
+      <details><summary>Como montar a planilha</summary>
+        <p class="small"><code>lista,item,tipo,condicao,segmentos,pergunta,correta</code>. Os tipos são treino, alvo e distrator. Pergunta e correta são opcionais, mas vêm juntas (sim/não). O ID do item deve ser o mesmo nas suas variantes.</p>
+        <button id="template">Baixar CSV de exemplo</button>
+      </details>
+    </section>
+  </div>
+  <section id="runner" class="panel run" hidden aria-labelledby="run-title">
+    <div class="run-head"><h2 id="run-title" tabindex="-1">Prévia</h2><button id="stop">Voltar aos estímulos</button></div>
+    <p id="position" class="small"></p>
+    <div id="stimulus" class="stimulus" aria-live="polite"></div>
+    <div class="run-actions">
+      <button id="advance" class="primary">Mostrar trecho</button>
+      <button id="yes" class="primary" hidden>Sim <span class="key">S</span></button>
+      <button id="no" hidden>Não <span class="key">N</span></button>
+    </div>
+    <p id="run-tip" class="small">Use Espaço ou o botão para revelar e avançar um trecho de cada vez.</p>
+  </section>
+  <section id="data" class="panel data" hidden aria-labelledby="data-title">
+    <h2 id="data-title" tabindex="-1">Dados do piloto</h2>
+    <p id="data-summary"></p>
+    <div class="actions"><button class="primary" id="download">Baixar CSV de resultados</button><button id="again">Voltar aos estímulos</button></div>
+    <p class="small">Tempos estimados pelo navegador. Troca de aba ou perda de foco é sinalizada. O arquivo inclui treino, alvos e distratores.</p>
+    <div id="result" class="table-wrap"></div>
+  </section>
+  <footer>Protótipo para pilotos. Estímulos e resultados ficam nesta aba e se perdem ao recarregar. Não use para coleta de pesquisa.</footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
