@@ -106,7 +106,7 @@ function renderRun() {
   $('position').textContent = 'Item ' + (index + 1) + ' de ' + total +
     (trial.tipo === 'treino' ? ' · treino' : '') +
     (stageReading ? ' · trecho ' + (segment + 1) + ' de ' + trial.segmentos.length : '');
-  $('stimulus').textContent = stageReading ? trial.segmentos[segment] : stageQuestion ? trial.pergunta : '+';
+  $('stimulus-text').textContent = stageReading ? trial.segmentos[segment] : stageQuestion ? trial.pergunta : '+';
   $('stimulus').classList.toggle('pending', stage === 'ready');
   $('advance').hidden = stageQuestion;
   $('advance').textContent = stageReading ? 'Avançar' : 'Mostrar trecho';

@@ -22,7 +22,7 @@
       <h2 id="edit-title">Estímulos</h2>
       <p>Edite os itens abaixo ou importe um CSV.</p>
       <label class="sr" for="csv">Planilha de estímulos</label>
-      <textarea id="csv" spellcheck="false" autocapitalize="none" wrap="off" aria-describedby="csv-tip"></textarea>
+      <textarea id="csv" spellcheck="false" autocapitalize="none" wrap="soft" aria-describedby="csv-tip"></textarea>
       <div class="actions">
         <button id="example">Carregar exemplo</button>
         <button id="import">Importar CSV</button>
@@ -46,7 +46,7 @@
     <section class="panel wide" aria-labelledby="matrix-title">
       <h2 id="matrix-title">Condições por lista</h2>
       <p class="small">Contagem dos alvos. Listas são escolhidas manualmente neste piloto.</p>
-      <div id="matrix" class="table-wrap"></div>
+      <div id="matrix" class="table-wrap" tabindex="0" aria-label="Tabela de condições por lista"></div>
       <details id="visual-editor">
         <summary>Adicionar ou editar um estímulo sem mexer no CSV</summary>
         <form id="item-form" class="item-form">
@@ -71,7 +71,7 @@
   <section id="runner" class="panel run" hidden aria-labelledby="run-title">
     <div class="run-head"><h2 id="run-title" tabindex="-1">Prévia</h2><button id="stop">Voltar aos estímulos</button></div>
     <p id="position" class="small"></p>
-    <div id="stimulus" class="stimulus" aria-live="polite"></div>
+    <div id="stimulus" class="stimulus" aria-live="polite"><p id="stimulus-text"></p></div>
     <div class="run-actions">
       <button id="advance" class="primary">Mostrar trecho</button>
       <button id="yes" class="primary" hidden>Sim <span class="key">S</span></button>
@@ -84,7 +84,7 @@
     <p id="data-summary"></p>
     <div class="actions"><button class="primary" id="download">Baixar CSV de resultados</button><button id="again">Voltar aos estímulos</button></div>
     <p class="small">Tempos estimados pelo navegador. Troca de aba ou perda de foco é sinalizada. O arquivo inclui treino, alvos e distratores.</p>
-    <div id="result" class="table-wrap"></div>
+    <div id="result" class="table-wrap" tabindex="0" aria-label="Tabela de resultados"></div>
   </section>
   <footer>Protótipo para pilotos. Estímulos e resultados ficam nesta aba e se perdem ao recarregar. Não use para coleta de pesquisa.</footer>
 </main>
